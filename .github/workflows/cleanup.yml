@@ -1,0 +1,18 @@
+name: Cleanup
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry-run: { type: boolean, default: true }
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  cleanup:
+    uses: convergent-systems-co/repo-standards/.github/workflows/label-cleanup.yml@main
+    with:
+      dry-run: ${{ inputs.dry-run }}
+      labels-ref: main
+      aliases-ref: main
